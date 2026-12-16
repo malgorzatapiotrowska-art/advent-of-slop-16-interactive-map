@@ -1,22 +1,71 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
-    <meta property="og:url" content="%VITE_SITE_URL%/" />
-    <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script type="module" src="./src/badge.ts"></script>
-    <script type="module" src="./src/main.ts"></script>
-  </head>
-  <body>
-    <!-- day: the day of December this was made for, 1 to 24. name: the title of that day. -->
-    <advent-badge day="1" name="Living fishtank"></advent-badge>
-    <main id="app"></main>
-  </body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f4ead5" />
+  <title>A Table in Europe — The One-Star Atlas</title>
+  <meta name="description" content="An illustrated atlas of six one-Michelin-star restaurants in Europe, with the chefs behind them and a taste of their menus." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="A Table in Europe — The One-Star Atlas" />
+  <meta property="og:description" content="Discover six one-Michelin-star tables, from wood-fire cooking in London to contemporary Catalan cuisine in Barcelona." />
+  <meta property="og:url" content="%VITE_SITE_URL%/" />
+  <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <script type="module" src="./src/badge.ts"></script>
+  <script type="module" src="./src/main.ts"></script>
+</head>
+<body>
+  <advent-badge day="16" name="Interactive map"></advent-badge>
+  <a class="skip" href="#explore">Skip to the atlas</a>
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="./" aria-label="The One-Star Atlas, home"><span aria-hidden="true">✷</span> THE ONE-STAR ATLAS</a>
+      <nav aria-label="Page">
+        <a href="#explore">Explore</a>
+        <a href="#gallery">Food photography</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="titre">
+        <div>
+          <p class="eyebrow"><span aria-hidden="true"></span> A DINING ATLAS</p>
+          <h1 id="titre">A Table <em>in Europe.</em></h1>
+        </div>
+        <p>Six kitchens across Europe, each with a single Michelin star. Find the people and dishes that make each one worth a stop.</p>
+      </section>
+      <section id="explore" class="explore" aria-labelledby="atlas-title">
+        <h2 class="sr-only" id="atlas-title">Explore the restaurant map</h2>
+        <div class="map-column">
+          <div class="map-heading"><p><span aria-hidden="true">✳</span> THE MAP</p><p>06 RESTAURANTS · 06 COUNTRIES</p></div>
+          <div class="map" id="map">
+            <canvas aria-hidden="true"></canvas>
+            <div class="pins" id="pins" aria-label="Restaurants on the map"></div>
+            <div class="compass" aria-hidden="true"><span>N</span><strong>✧</strong></div>
+            <div class="controls" aria-label="Map controls">
+              <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+              <button type="button" id="reset" aria-label="Reset map view">↺</button>
+            </div>
+            <small class="map-credit">Map data <a href="https://www.naturalearthdata.com/">Natural Earth</a></small>
+          </div>
+          <div class="city-list" id="cities" aria-label="Browse by city"></div>
+        </div>
+        <article class="card" id="restaurant" aria-labelledby="restaurant-title" tabindex="-1"></article>
+      </section>
+      <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+        <div class="gallery-heading">
+          <h2 id="gallery-title">The art <em>of the plate.</em></h2>
+          <p>Editorial food photography. These images show dishes from outside the atlas selection.</p>
+        </div>
+        <div class="photo-grid" id="photos"></div>
+      </section>
+    </main>
+    <footer><span>THE ONE-STAR ATLAS</span><p>An independent selection. Michelin listings checked 16 December 2026.</p><a href="#titre">Back to top ↑</a></footer>
+  </div>
+  <noscript>Enable JavaScript to explore the restaurant map and profiles.</noscript>
+</body>
 </html>
